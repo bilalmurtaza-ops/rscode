@@ -89,7 +89,7 @@ Filename: "{app}\{#ApplicationName}.exe"; Description: "{cm:LaunchProgram,{#Name
   'Root: HKA; Subkey: "Software\Classes\.' + Extension + '\OpenWithProgids"; ValueType: string; ValueName: "' + RegValueName + '.' + Extension + '"; ValueData: ""; Flags: uninsdeletevalue uninsdeletekeyifempty; Tasks: associatewithfiles' + NewLine + \
   'Root: HKA; Subkey: "Software\Classes\' + RegValueName + '.' + Extension + '"; ValueType: string; ValueName: ""; ValueData: "{cm:SourceFile,' + FileType + '}"; Flags: uninsdeletekey; Tasks: associatewithfiles' + NewLine + \
   (AlwaysShowExt ? 'Root: HKA; Subkey: "Software\Classes\' + RegValueName + '.' + Extension + '"; ValueType: string; ValueName: "AlwaysShowExt"; ValueData: ""; Flags: uninsdeletekey; Tasks: associatewithfiles' + NewLine : '') + \
-  'Root: HKA; Subkey: "Software\Classes\' + RegValueName + '.' + Extension + '\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "' + FileIconDir + '\' + IconName + '.ico"; Tasks: associatewithfiles' + NewLine + \
+  'Root: HKA; Subkey: "Software\Classes\' + RegValueName + '.' + Extension + '\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "' + FileIconDir + '\' + IconName + '.ico,0"; Tasks: associatewithfiles' + NewLine + \
   'Root: HKA; Subkey: "Software\Classes\' + RegValueName + '.' + Extension + '\shell\open"; ValueType: string; ValueName: "Icon"; ValueData: """{app}\' + ApplicationName + '.exe"""; Tasks: associatewithfiles' + NewLine + \
   'Root: HKA; Subkey: "Software\Classes\' + RegValueName + '.' + Extension + '\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\' + ApplicationName + '.exe"" ""%1"""; Tasks: associatewithfiles' + NewLine + \
   'Root: HKA; Subkey: "Software\' + RegValueName + '\Capabilities\FileAssociations"; ValueType: string; ValueName: ".' + Extension + '"; ValueData: "' + RegValueName + '.' + Extension + '"; Flags: uninsdeletevalue; Tasks: associatewithfiles'
@@ -277,13 +277,13 @@ Root: HKA; Subkey: "Software\RegisteredApplications"; ValueType: string; ValueNa
 #emit FileAssociation("zsh", "ZSH", "shell")
 ; Fallback document icons for extensions manually opened with RSCode outside the registered list.
 Root: HKA; Subkey: "Software\Classes\{#RegValueName}SourceFile"; ValueType: string; ValueName: ""; ValueData: "{cm:SourceFile,{#NameLong}}"; Flags: uninsdeletekey
-Root: HKA; Subkey: "Software\Classes\{#RegValueName}SourceFile\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{#FileIconDir}\default.ico"
+Root: HKA; Subkey: "Software\Classes\{#RegValueName}SourceFile\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{#FileIconDir}\default.ico,0"
 Root: HKA; Subkey: "Software\Classes\{#RegValueName}SourceFile\shell\open"; ValueType: string; ValueName: "Icon"; ValueData: """{app}\{#ApplicationName}.exe"""
 Root: HKA; Subkey: "Software\Classes\{#RegValueName}SourceFile\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#ApplicationName}.exe"" ""%1"""
 
 Root: HKA; Subkey: "Software\Classes\Applications\{#ApplicationName}.exe"; ValueType: none; ValueName: ""; Flags: uninsdeletekey
 Root: HKA; Subkey: "Software\Classes\Applications\{#ApplicationName}.exe"; ValueType: string; ValueName: "FriendlyAppName"; ValueData: "{#NameLong}"
-Root: HKA; Subkey: "Software\Classes\Applications\{#ApplicationName}.exe\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{#FileIconDir}\default.ico"
+Root: HKA; Subkey: "Software\Classes\Applications\{#ApplicationName}.exe\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{#FileIconDir}\default.ico,0"
 Root: HKA; Subkey: "Software\Classes\Applications\{#ApplicationName}.exe\shell\open"; ValueType: string; ValueName: "Icon"; ValueData: """{app}\{#ApplicationName}.exe"""
 Root: HKA; Subkey: "Software\Classes\Applications\{#ApplicationName}.exe\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\{#ApplicationName}.exe"" ""%1"""
 

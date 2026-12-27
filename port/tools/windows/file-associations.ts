@@ -295,13 +295,44 @@ export function parseIcoDirectory(bytes: Uint8Array): IcoEntryInfo[] {
 
 function parseFramePayload(payload: Uint8Array, width: number, height: number, index: number): 'png' | 'bmp' {
 	const view = new DataView(payload.buffer, payload.byteOffset, payload.byteLength);
-	const isPng = payload.length >= 24 && PNG_MAGIC.every((byte, idx) => payload[idx] === byte);
+	const isPng = payload.length >= 8 && PNG_MAGIC.every((byte, idx) => payload[idx] === byte);
 	if (isPng) {
-		const ihdr = String.fromCharCode(payload[12], payload[13], payload[14], payload[15]);
-		const pngWidth = view.getUint32(16, false);
-		const pngHeight = view.getUint32(20, false);
-		if (ihdr !== 'IHDR' || pngWidth !== width || pngHeight !== height) {
-			throw new Error(`ICO PNG entry ${index} IHDR mismatch: expected ${width}x${height}, got ${pngWidth}x${pngHeight} (${ihdr})`);
+		let offset = 8;
+		let sawIhdr = false;
+		let sawIdat = false;
+		let sawIend = false;
+		while (offset < payload.length) {
+			if (offset + 12 > payload.length) {
+				throw new Error(`ICO PNG entry ${index} truncated chunk header at ${offset}`);
+			}
+			const chunkLen = view.getUint32(offset, false);
+			if (chunkLen > payload.length - offset - 12) {
+				throw new Error(`ICO PNG entry ${index} truncated chunk payload at ${offset} (len=${chunkLen})`);
+			}
+			const chunkType = String.fromCharCode(payload[offset + 4], payload[offset + 5], payload[offset + 6], payload[offset + 7]);
+			const chunkEnd = offset + 12 + chunkLen;
+			if (offset === 8) {
+				if (chunkType !== 'IHDR' || chunkLen !== 13) {
+					throw new Error(`ICO PNG entry ${index} expected 13-byte IHDR first, got ${chunkType} (${chunkLen})`);
+				}
+				const pngWidth = view.getUint32(offset + 8, false);
+				const pngHeight = view.getUint32(offset + 12, false);
+				if (pngWidth !== width || pngHeight !== height) {
+					throw new Error(`ICO PNG entry ${index} IHDR mismatch: expected ${width}x${height}, got ${pngWidth}x${pngHeight}`);
+				}
+				sawIhdr = true;
+			} else if (chunkType === 'IDAT') {
+				sawIdat = true;
+			} else if (chunkType === 'IEND') {
+				if (chunkLen !== 0 || chunkEnd !== payload.length) {
+					throw new Error(`ICO PNG entry ${index} invalid trailing IEND chunk`);
+				}
+				sawIend = true;
+			}
+			offset = chunkEnd;
+		}
+		if (!sawIhdr || !sawIdat || !sawIend) {
+			throw new Error(`ICO PNG entry ${index} incomplete chunks (IHDR=${sawIhdr}, IDAT=${sawIdat}, IEND=${sawIend})`);
 		}
 		return 'png';
 	}

@@ -112,16 +112,18 @@ jobs:
               if (-not $regApps -or $regApps.RSCode -ne 'Software\RSCode\Capabilities') { throw "Missing RegisteredApplications RSCode in $hive" }
               if (-not $capAssoc -or $capAssoc.'.rs' -ne 'RSCode.rs') { throw "Missing Capabilities FileAssociations .rs in $hive" }
               foreach ($item in $progIds) {
-                $expected = "$iconDir\$($item.icon)"
+                $iconPath = "$iconDir\$($item.icon)"
+                $expected = "$iconPath,0"
                 $key = Get-Item "$hive\Software\Classes\RSCode.$($item.ext)\DefaultIcon" -ErrorAction SilentlyContinue
                 $actual = if ($key) { $key.GetValue('') } else { $null }
-                if ($actual -ne $expected -or -not (Test-Path $expected)) { throw "Bad DefaultIcon for RSCode.$($item.ext) in ${hive}: $actual" }
+                if ($actual -ne $expected -or -not (Test-Path $iconPath)) { throw "Bad DefaultIcon for RSCode.$($item.ext) in ${hive}: $actual" }
               }
               foreach ($fallbackKey in @('RSCodeSourceFile', 'Applications\rscode.exe')) {
-                $expected = "$iconDir\default.ico"
+                $iconPath = "$iconDir\default.ico"
+                $expected = "$iconPath,0"
                 $key = Get-Item "$hive\Software\Classes\$fallbackKey\DefaultIcon" -ErrorAction SilentlyContinue
                 $actual = if ($key) { $key.GetValue('') } else { $null }
-                if ($actual -ne $expected -or -not (Test-Path $expected)) { throw "Bad $fallbackKey DefaultIcon in ${hive}: $actual" }
+                if ($actual -ne $expected -or -not (Test-Path $iconPath)) { throw "Bad $fallbackKey DefaultIcon in ${hive}: $actual" }
               }
             } else {
               if ($openWith -and $null -ne $openWith.PSObject.Properties['RSCode.rs']) { throw "Leftover OpenWithProgids RSCode.rs in $hive" }

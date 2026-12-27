@@ -155,8 +155,28 @@ test('code.iss keeps User/System HKA isolation and matches FILE_ASSOCIATIONS 1:1
 	expect(iss.indexOf(rootKeyMarker)).toBeLessThan(iss.indexOf(ownershipKeyMarker));
 	expect(iss).toContain('Subkey: "Software\\{#RegValueName}\\Capabilities"; ValueType: string; ValueName: "ApplicationName"');
 	expect(iss).toContain('Subkey: "Software\\RegisteredApplications"; ValueType: string; ValueName: "{#RegValueName}"; ValueData: "Software\\{#RegValueName}\\Capabilities"; Flags: uninsdeletevalue; Tasks: associatewithfiles');
-	expect(iss).toContain('Subkey: "Software\\Classes\\{#RegValueName}SourceFile\\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{#FileIconDir}\\default.ico"');
-	expect(iss).toContain('Subkey: "Software\\Classes\\Applications\\{#ApplicationName}.exe\\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{#FileIconDir}\\default.ico"');
+	expect(iss).toContain("IconName + '.ico,0\"");
+	expect(iss).toContain('Subkey: "Software\\Classes\\{#RegValueName}SourceFile\\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{#FileIconDir}\\default.ico,0"');
+	expect(iss).toContain('Subkey: "Software\\Classes\\Applications\\{#ApplicationName}.exe\\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{#FileIconDir}\\default.ico,0"');
+});
+
+test('parseIcoDirectory rejects truncated PNG frames', () => {
+	const original = readFileSync(join(iconsDir, 'rust.ico'));
+	const entries = parseIcoDirectory(original);
+	const lastIndex = entries.length - 1;
+	const pngEntry = entries[lastIndex];
+	expect(pngEntry.format).toBe('png');
+	expect(pngEntry.imageOffset + pngEntry.bytesInRes).toBe(original.byteLength);
+
+	const makeTruncatedIco = (newPngBytes: number) => {
+		const copy = new Uint8Array(pngEntry.imageOffset + newPngBytes);
+		copy.set(original.subarray(0, copy.length));
+		new DataView(copy.buffer).setUint32(6 + lastIndex * 16 + 8, newPngBytes, true);
+		return copy;
+	};
+
+	expect(() => parseIcoDirectory(makeTruncatedIco(32))).toThrow(/truncated/i);
+	expect(() => parseIcoDirectory(makeTruncatedIco(pngEntry.bytesInRes - 12))).toThrow(/IEND|incomplete/i);
 });
 
 test('package-windows bundles port/icons/win32 into resources/app/resources/win32', () => {

@@ -60,7 +60,7 @@ export const FILE_ICONS = [
 	{ name: 'rust', kind: 'badge', accent: '#B54424', smallGlyph: 'RS', largeGlyph: 'RS' },
 	{ name: 'sass', kind: 'badge', accent: '#B64A7C', smallGlyph: 'SC', largeGlyph: 'SCSS' },
 	{ name: 'shell', kind: 'shell', accent: '#36474F', smallGlyph: '>_', largeGlyph: '>_' },
-	{ name: 'sql', kind: 'database', accent: '#26748A', smallGlyph: '', largeGlyph: 'SQL' },
+	{ name: 'sql', kind: 'database', accent: '#26748A', smallGlyph: '', largeGlyph: '' },
 	{ name: 'svelte', kind: 'badge', accent: '#C94524', smallGlyph: 'SV', largeGlyph: 'SV' },
 	{ name: 'swift', kind: 'badge', accent: '#CE512E', smallGlyph: 'SW', largeGlyph: 'SWIFT' },
 	{ name: 'toml', kind: 'badge', accent: '#7D5736', smallGlyph: 'TM', largeGlyph: '[T]' },

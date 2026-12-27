@@ -1,5 +1,6 @@
-// Pre-extracted filled Bezier outlines from Inter Bold (SIL Open Font License 1.1), normalized to cap-height 100
-// with baseline at y = 100. Keeps icon generation 100% deterministic with zero runtime system-font dependencies.
+// Pre-extracted filled Bezier outlines from Inter Bold (Copyright (c) 2016 The Inter Project Authors,
+// https://github.com/rsms/inter), licensed under the SIL Open Font License 1.1 (see NOTICE.txt).
+// Normalized to cap-height 100 with baseline at y = 100 for deterministic builds without OS font dependencies.
 
 export interface TypoGlyph {
 	readonly adv: number;
@@ -87,7 +88,6 @@ export function renderTextPath(text: string, opts: TextLayoutOptions): string {
 	}
 
 	const inkW = maxX - minX;
-	const inkH = maxY - minY;
 	let scale = opts.capHeight / 100;
 	if (opts.maxWidth && inkW * scale > opts.maxWidth) {
 		scale = opts.maxWidth / inkW;

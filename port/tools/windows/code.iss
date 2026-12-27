@@ -107,6 +107,7 @@ Root: HKA; Subkey: "Software\Classes\directory\background\shell\{#RegValueName}\
 Root: HKA; Subkey: "Software\Classes\Drive\shell\{#RegValueName}"; ValueType: expandsz; ValueName: ""; ValueData: "{cm:OpenWithCodeContextMenu,{#NameShort}}"; Tasks: addcontextmenufolders; Flags: uninsdeletekey
 Root: HKA; Subkey: "Software\Classes\Drive\shell\{#RegValueName}"; ValueType: expandsz; ValueName: "Icon"; ValueData: "{app}\{#ApplicationName}.exe"; Tasks: addcontextmenufolders
 Root: HKA; Subkey: "Software\Classes\Drive\shell\{#RegValueName}\command"; ValueType: expandsz; ValueName: ""; ValueData: """{app}\{#ApplicationName}.exe"" ""%V"""; Tasks: addcontextmenufolders
+Root: HKA; Subkey: "Software\{#RegValueName}"; ValueType: none; Flags: uninsdeletekeyifempty
 #if InstallTarget == "system"
 ; Remember the appended text, including whether we added its separator.
 Root: HKA; Subkey: "{#OwnershipKey}"; ValueType: string; ValueName: "PathSuffix"; ValueData: "{code:RecordedSuffix|{app}\bin}"; Flags: uninsdeletevalue uninsdeletekeyifempty; Tasks: addtopath; Check: NeedsAddToPath(ExpandConstant('{app}\bin'))
@@ -115,7 +116,6 @@ Root: HKA; Subkey: "{#EnvKey}"; ValueType: expandsz; ValueName: "Path"; ValueDat
 ; App Paths: the Run dialog and Explorer's address bar find the app by name.
 Root: HKA; Subkey: "Software\Microsoft\Windows\CurrentVersion\App Paths\{#ApplicationName}.exe"; ValueType: string; ValueName: ""; ValueData: "{app}\{#ApplicationName}.exe"; Flags: uninsdeletekey
 ; Registered Applications & Capabilities: exposes RSCode and its per-language ProgIDs in Windows Settings -> Default apps.
-Root: HKA; Subkey: "Software\{#RegValueName}"; ValueType: none; Flags: uninsdeletekeyifempty; Tasks: associatewithfiles
 Root: HKA; Subkey: "Software\{#RegValueName}\Capabilities"; ValueType: string; ValueName: "ApplicationName"; ValueData: "{#NameLong}"; Flags: uninsdeletekey; Tasks: associatewithfiles
 Root: HKA; Subkey: "Software\{#RegValueName}\Capabilities"; ValueType: string; ValueName: "ApplicationDescription"; ValueData: "{#NameLong}"; Tasks: associatewithfiles
 Root: HKA; Subkey: "Software\RegisteredApplications"; ValueType: string; ValueName: "{#RegValueName}"; ValueData: "Software\{#RegValueName}\Capabilities"; Flags: uninsdeletevalue; Tasks: associatewithfiles

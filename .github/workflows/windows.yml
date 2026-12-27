@@ -127,6 +127,7 @@ jobs:
               if ($openWith -and $null -ne $openWith.PSObject.Properties['RSCode.rs']) { throw "Leftover OpenWithProgids RSCode.rs in $hive" }
               if ($regApps -and $null -ne $regApps.PSObject.Properties['RSCode']) { throw "Leftover RegisteredApplications RSCode in $hive" }
               if (Test-Path "$hive\Software\RSCode\Capabilities") { throw "Leftover RSCode Capabilities key in $hive" }
+              if (Test-Path "$hive\Software\RSCode") { throw "Leftover Software\RSCode key in $hive" }
               if (Test-Path "$hive\Software\Classes\RSCode.rs") { throw "Leftover RSCode.rs ProgID in $hive" }
               if (Test-Path "$hive\Software\Classes\RSCodeSourceFile") { throw "Leftover RSCodeSourceFile ProgID in $hive" }
               if (Test-Path "$hive\Software\Classes\Applications\rscode.exe") { throw "Leftover Applications\rscode.exe in $hive" }

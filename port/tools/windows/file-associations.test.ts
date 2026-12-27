@@ -148,7 +148,11 @@ test('code.iss keeps User/System HKA isolation and matches FILE_ASSOCIATIONS 1:1
 	expect(macroAndRegistry).not.toMatch(/Root:\s*HK(CU|LM)/i);
 
 	// Every newly created association / capability / fallback key must participate in clean uninstall.
-	expect(iss).toContain('Subkey: "Software\\{#RegValueName}"; ValueType: none; Flags: uninsdeletekeyifempty; Tasks: associatewithfiles');
+	const rootKeyMarker = 'Subkey: "Software\\{#RegValueName}"; ValueType: none; Flags: uninsdeletekeyifempty';
+	const ownershipKeyMarker = 'Subkey: "{#OwnershipKey}"';
+	expect(iss).toContain(rootKeyMarker);
+	expect(iss).toContain(ownershipKeyMarker);
+	expect(iss.indexOf(rootKeyMarker)).toBeLessThan(iss.indexOf(ownershipKeyMarker));
 	expect(iss).toContain('Subkey: "Software\\{#RegValueName}\\Capabilities"; ValueType: string; ValueName: "ApplicationName"');
 	expect(iss).toContain('Subkey: "Software\\RegisteredApplications"; ValueType: string; ValueName: "{#RegValueName}"; ValueData: "Software\\{#RegValueName}\\Capabilities"; Flags: uninsdeletevalue; Tasks: associatewithfiles');
 	expect(iss).toContain('Subkey: "Software\\Classes\\{#RegValueName}SourceFile\\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: "{#FileIconDir}\\default.ico"');

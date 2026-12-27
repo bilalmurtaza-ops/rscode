@@ -113,16 +113,22 @@ jobs:
               if (-not $capAssoc -or $capAssoc.'.rs' -ne 'RSCode.rs') { throw "Missing Capabilities FileAssociations .rs in $hive" }
               foreach ($item in $progIds) {
                 $expected = "$iconDir\$($item.icon)"
-                $actual = (Get-Item "$hive\Software\Classes\RSCode.$($item.ext)\DefaultIcon" -ErrorAction SilentlyContinue).GetValue('')
+                $key = Get-Item "$hive\Software\Classes\RSCode.$($item.ext)\DefaultIcon" -ErrorAction SilentlyContinue
+                $actual = if ($key) { $key.GetValue('') } else { $null }
                 if ($actual -ne $expected -or -not (Test-Path $expected)) { throw "Bad DefaultIcon for RSCode.$($item.ext) in ${hive}: $actual" }
               }
-              $appDefault = (Get-Item "$hive\Software\Classes\Applications\rscode.exe\DefaultIcon" -ErrorAction SilentlyContinue).GetValue('')
-              if ($appDefault -ne "$iconDir\default.ico" -or -not (Test-Path "$iconDir\default.ico")) { throw "Bad Applications DefaultIcon in ${hive}: $appDefault" }
+              foreach ($fallbackKey in @('RSCodeSourceFile', 'Applications\rscode.exe')) {
+                $expected = "$iconDir\default.ico"
+                $key = Get-Item "$hive\Software\Classes\$fallbackKey\DefaultIcon" -ErrorAction SilentlyContinue
+                $actual = if ($key) { $key.GetValue('') } else { $null }
+                if ($actual -ne $expected -or -not (Test-Path $expected)) { throw "Bad $fallbackKey DefaultIcon in ${hive}: $actual" }
+              }
             } else {
               if ($openWith -and $null -ne $openWith.PSObject.Properties['RSCode.rs']) { throw "Leftover OpenWithProgids RSCode.rs in $hive" }
               if ($regApps -and $null -ne $regApps.PSObject.Properties['RSCode']) { throw "Leftover RegisteredApplications RSCode in $hive" }
               if (Test-Path "$hive\Software\RSCode\Capabilities") { throw "Leftover RSCode Capabilities key in $hive" }
               if (Test-Path "$hive\Software\Classes\RSCode.rs") { throw "Leftover RSCode.rs ProgID in $hive" }
+              if (Test-Path "$hive\Software\Classes\RSCodeSourceFile") { throw "Leftover RSCodeSourceFile ProgID in $hive" }
               if (Test-Path "$hive\Software\Classes\Applications\rscode.exe") { throw "Leftover Applications\rscode.exe in $hive" }
             }
           }

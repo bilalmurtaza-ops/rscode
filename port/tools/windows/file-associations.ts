@@ -3,9 +3,9 @@
 // consume this module so port/icons/win32/*.ico, port/tools/windows/code.iss, and package-windows never drift.
 
 export const WIN32_ICON_SIZES = [16, 20, 24, 32, 48, 64, 96, 128, 256] as const;
-export const BMP_ICON_SIZES = new Set<number>([16, 20, 24, 32]);
-export const PNG_ICON_SIZES = new Set<number>([48, 64, 96, 128, 256]);
-export const MAX_ICO_BYTES = 32 * 1024;
+export const BMP_ICON_SIZES = new Set<number>([16, 20, 24, 32, 48, 64, 96, 128]);
+export const PNG_ICON_SIZES = new Set<number>([256]);
+export const MAX_ICO_BYTES = 160 * 1024;
 
 export type FileIconKind =
 	| 'badge'

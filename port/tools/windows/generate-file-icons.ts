@@ -1,8 +1,8 @@
 #!/usr/bin/env bun
 // Offline generator for RSCode's multi-resolution Windows document icons (port/icons/win32/*.ico).
 // Renders classical, architectural document icons using pre-extracted Inter Bold Bezier outlines (glyph-paths.ts)
-// and precision geometry across dual optical masters: 32-bit BGRA BMP DIBs (16, 20, 24, 32 px) and max-compressed
-// 32-bit RGBA PNG frames (48, 64, 96, 128, 256 px).
+// and precision geometry across dual optical masters: small (16–32 px) and large (48–256 px), encoded as 32-bit BGRA
+// BMP DIBs (16–128 px) and a max-compressed 32-bit RGBA PNG frame (256 px) to match Windows GDI+ and upstream VS Code.
 //
 // Usage:
 //   RESVG_MODULE=<path-to-@resvg/resvg-js> bun port/tools/windows/generate-file-icons.ts [--preview <dir>]
@@ -18,6 +18,8 @@ import {
 	WIN32_ICON_SIZES,
 } from './file-associations.ts';
 import { INTER_GLYPHS, renderTextPath } from './glyph-paths.ts';
+
+const SMALL_OPTICAL_SIZES = new Set<number>([16, 20, 24, 32]);
 
 interface ResvgPixelBuffer {
 	width: number;
@@ -50,14 +52,12 @@ function buildGearPath(outerR: number, rootR: number, innerR: number): string {
 
 	for (let i = 0; i < teeth; i++) {
 		const center = (i * 2 * Math.PI) / teeth;
-		const a0 = center - Math.PI / teeth + (Math.PI / teeth - halfRoot) * 0.5;
 		const coords: [number, number][] = [
 			[rootR * Math.cos(center - halfRoot), rootR * Math.sin(center - halfRoot)],
 			[outerR * Math.cos(center - halfOuter), outerR * Math.sin(center - halfOuter)],
 			[outerR * Math.cos(center + halfOuter), outerR * Math.sin(center + halfOuter)],
 			[rootR * Math.cos(center + halfRoot), rootR * Math.sin(center + halfRoot)],
 		];
-		void a0;
 		for (const [px, py] of coords) {
 			points.push(`${points.length === 0 ? 'M' : 'L'}${px.toFixed(2)} ${py.toFixed(2)}`);
 		}
@@ -689,7 +689,7 @@ async function main() {
 		const frames: EncodedFrame[] = [];
 
 		for (const size of WIN32_ICON_SIZES) {
-			const svg = BMP_ICON_SIZES.has(size) ? smallSvg : largeSvg;
+			const svg = SMALL_OPTICAL_SIZES.has(size) ? smallSvg : largeSvg;
 			const rendered = new Resvg(svg, { fitTo: { mode: 'width', value: size } }).render();
 			if (rendered.width !== size || rendered.height !== size) {
 				throw new Error(`Expected ${size}x${size} for ${spec.name}, got ${rendered.width}x${rendered.height}`);

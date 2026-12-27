@@ -11,56 +11,64 @@ export type FileIconKind =
 	| 'badge'
 	| 'chevron'
 	| 'containers'
+	| 'cpp'
+	| 'csharp'
+	| 'css'
 	| 'dart'
 	| 'database'
 	| 'default'
 	| 'diamond'
 	| 'gear'
+	| 'go'
+	| 'html'
 	| 'markdown'
 	| 'orbit'
 	| 'planet'
+	| 'powershell'
+	| 'python'
+	| 'shell'
 	| 'workspace'
 	| 'zig';
 
 export const FILE_ICONS = [
-	{ name: 'default', kind: 'default', accent: '#64748B', smallGlyph: '', largeGlyph: '' },
+	{ name: 'default', kind: 'default', accent: '#8C95A3', smallGlyph: '', largeGlyph: '' },
 	{ name: 'workspace', kind: 'workspace', accent: '#FF5C1F', smallGlyph: '', largeGlyph: '' },
-	{ name: 'bower', kind: 'badge', accent: '#E05A33', smallGlyph: 'BW', largeGlyph: 'BW' },
-	{ name: 'c', kind: 'badge', accent: '#4B63A6', smallGlyph: 'C', largeGlyph: 'C' },
-	{ name: 'config', kind: 'gear', accent: '#526071', smallGlyph: '', largeGlyph: '' },
-	{ name: 'cpp', kind: 'badge', accent: '#00599C', smallGlyph: 'C+', largeGlyph: 'C++' },
-	{ name: 'csharp', kind: 'badge', accent: '#68217A', smallGlyph: 'C#', largeGlyph: 'C#' },
-	{ name: 'css', kind: 'badge', accent: '#2563EB', smallGlyph: '#', largeGlyph: 'CSS' },
-	{ name: 'dart', kind: 'dart', accent: '#0175C2', smallGlyph: '', largeGlyph: '' },
-	{ name: 'docker', kind: 'containers', accent: '#1D63ED', smallGlyph: '', largeGlyph: '' },
-	{ name: 'go', kind: 'badge', accent: '#008FA8', smallGlyph: 'GO', largeGlyph: 'GO' },
-	{ name: 'html', kind: 'badge', accent: '#D94E28', smallGlyph: '<>', largeGlyph: '</>' },
-	{ name: 'jade', kind: 'badge', accent: '#7A4F34', smallGlyph: 'PG', largeGlyph: 'PUG' },
-	{ name: 'java', kind: 'badge', accent: '#C83226', smallGlyph: 'JV', largeGlyph: 'JAVA' },
-	{ name: 'javascript', kind: 'badge', accent: '#C88A00', smallGlyph: 'JS', largeGlyph: 'JS' },
-	{ name: 'json', kind: 'badge', accent: '#A67600', smallGlyph: '{}', largeGlyph: '{}' },
-	{ name: 'kotlin', kind: 'badge', accent: '#7A4CE0', smallGlyph: 'KT', largeGlyph: 'KT' },
-	{ name: 'less', kind: 'badge', accent: '#1E3A6E', smallGlyph: 'LS', largeGlyph: 'LESS' },
-	{ name: 'lua', kind: 'planet', accent: '#1E3A8A', smallGlyph: '', largeGlyph: '' },
-	{ name: 'markdown', kind: 'markdown', accent: '#1F2937', smallGlyph: 'M↓', largeGlyph: 'M↓' },
-	{ name: 'nix', kind: 'badge', accent: '#4B73C6', smallGlyph: 'NX', largeGlyph: 'NIX' },
-	{ name: 'php', kind: 'badge', accent: '#634E8F', smallGlyph: 'PH', largeGlyph: 'PHP' },
-	{ name: 'powershell', kind: 'badge', accent: '#0A367A', smallGlyph: 'PS', largeGlyph: 'PS>' },
-	{ name: 'python', kind: 'badge', accent: '#2E699E', secondaryAccent: '#D9A11E', smallGlyph: 'PY', largeGlyph: 'PY' },
-	{ name: 'react', kind: 'orbit', accent: '#0284A8', smallGlyph: '', largeGlyph: '' },
-	{ name: 'ruby', kind: 'diamond', accent: '#C42525', smallGlyph: '', largeGlyph: '' },
-	{ name: 'rust', kind: 'badge', accent: '#B7410E', smallGlyph: 'RS', largeGlyph: 'RS' },
-	{ name: 'sass', kind: 'badge', accent: '#BF4080', smallGlyph: 'SC', largeGlyph: 'SCSS' },
-	{ name: 'shell', kind: 'badge', accent: '#1F7A4C', smallGlyph: '>_', largeGlyph: '>_' },
-	{ name: 'sql', kind: 'database', accent: '#0E7490', smallGlyph: '', largeGlyph: 'SQL' },
-	{ name: 'svelte', kind: 'badge', accent: '#E63917', smallGlyph: 'SV', largeGlyph: 'SV' },
-	{ name: 'swift', kind: 'badge', accent: '#F05138', smallGlyph: 'SW', largeGlyph: 'SWIFT' },
-	{ name: 'toml', kind: 'badge', accent: '#7C5329', smallGlyph: 'TM', largeGlyph: '[T]' },
-	{ name: 'typescript', kind: 'badge', accent: '#256DB2', smallGlyph: 'TS', largeGlyph: 'TS' },
-	{ name: 'vue', kind: 'chevron', accent: '#2F9E66', smallGlyph: '', largeGlyph: '' },
-	{ name: 'xml', kind: 'badge', accent: '#C95B16', smallGlyph: 'XM', largeGlyph: 'XML' },
-	{ name: 'yaml', kind: 'badge', accent: '#9F1239', smallGlyph: 'YM', largeGlyph: 'YML' },
-	{ name: 'zig', kind: 'zig', accent: '#C97E00', smallGlyph: '', largeGlyph: '' },
+	{ name: 'bower', kind: 'badge', accent: '#C65832', smallGlyph: 'BW', largeGlyph: 'BW' },
+	{ name: 'c', kind: 'badge', accent: '#4774A6', smallGlyph: 'C', largeGlyph: 'C' },
+	{ name: 'config', kind: 'gear', accent: '#566573', smallGlyph: '', largeGlyph: '' },
+	{ name: 'cpp', kind: 'cpp', accent: '#3770A3', smallGlyph: 'C+', largeGlyph: 'C++' },
+	{ name: 'csharp', kind: 'csharp', accent: '#6B4696', smallGlyph: 'C#', largeGlyph: 'C#' },
+	{ name: 'css', kind: 'css', accent: '#3474B3', smallGlyph: '#', largeGlyph: '#' },
+	{ name: 'dart', kind: 'dart', accent: '#1B77B5', smallGlyph: '', largeGlyph: '' },
+	{ name: 'docker', kind: 'containers', accent: '#246BB5', smallGlyph: '', largeGlyph: '' },
+	{ name: 'go', kind: 'go', accent: '#2B8CA8', smallGlyph: 'GO', largeGlyph: 'GO' },
+	{ name: 'html', kind: 'html', accent: '#C85A2B', smallGlyph: '<>', largeGlyph: '</>' },
+	{ name: 'jade', kind: 'badge', accent: '#785237', smallGlyph: 'PG', largeGlyph: 'PUG' },
+	{ name: 'java', kind: 'badge', accent: '#B83E2B', smallGlyph: 'JV', largeGlyph: 'JAVA' },
+	{ name: 'javascript', kind: 'badge', accent: '#BFA122', smallGlyph: 'JS', largeGlyph: 'JS' },
+	{ name: 'json', kind: 'badge', accent: '#B59A20', smallGlyph: '{}', largeGlyph: '{}' },
+	{ name: 'kotlin', kind: 'badge', accent: '#6C52BD', smallGlyph: 'KT', largeGlyph: 'KT' },
+	{ name: 'less', kind: 'badge', accent: '#2D4C7A', smallGlyph: '{L}', largeGlyph: '{L}' },
+	{ name: 'lua', kind: 'planet', accent: '#27468F', smallGlyph: '', largeGlyph: '' },
+	{ name: 'markdown', kind: 'markdown', accent: '#2F3A47', smallGlyph: 'M↓', largeGlyph: 'M↓' },
+	{ name: 'nix', kind: 'badge', accent: '#476FB5', smallGlyph: 'NX', largeGlyph: 'NIX' },
+	{ name: 'php', kind: 'badge', accent: '#63528F', smallGlyph: 'PH', largeGlyph: 'PHP' },
+	{ name: 'powershell', kind: 'powershell', accent: '#1C4E8A', smallGlyph: 'PS', largeGlyph: 'PS>' },
+	{ name: 'python', kind: 'python', accent: '#3973A3', secondaryAccent: '#CFA026', smallGlyph: 'PY', largeGlyph: 'PY' },
+	{ name: 'react', kind: 'orbit', accent: '#268FA8', smallGlyph: '', largeGlyph: '' },
+	{ name: 'ruby', kind: 'diamond', accent: '#BA3434', smallGlyph: '', largeGlyph: '' },
+	{ name: 'rust', kind: 'badge', accent: '#B54424', smallGlyph: 'RS', largeGlyph: 'RS' },
+	{ name: 'sass', kind: 'badge', accent: '#B64A7C', smallGlyph: 'SC', largeGlyph: 'SCSS' },
+	{ name: 'shell', kind: 'shell', accent: '#36474F', smallGlyph: '>_', largeGlyph: '>_' },
+	{ name: 'sql', kind: 'database', accent: '#26748A', smallGlyph: '', largeGlyph: 'SQL' },
+	{ name: 'svelte', kind: 'badge', accent: '#C94524', smallGlyph: 'SV', largeGlyph: 'SV' },
+	{ name: 'swift', kind: 'badge', accent: '#CE512E', smallGlyph: 'SW', largeGlyph: 'SWIFT' },
+	{ name: 'toml', kind: 'badge', accent: '#7D5736', smallGlyph: 'TM', largeGlyph: '[T]' },
+	{ name: 'typescript', kind: 'badge', accent: '#2E74B5', smallGlyph: 'TS', largeGlyph: 'TS' },
+	{ name: 'vue', kind: 'chevron', accent: '#3C996E', smallGlyph: '', largeGlyph: '' },
+	{ name: 'xml', kind: 'badge', accent: '#BE6527', smallGlyph: 'XM', largeGlyph: 'XML' },
+	{ name: 'yaml', kind: 'badge', accent: '#9B364B', smallGlyph: 'YM', largeGlyph: 'YML' },
+	{ name: 'zig', kind: 'zig', accent: '#C0841A', smallGlyph: '', largeGlyph: '' },
 ] as const satisfies readonly {
 	name: string;
 	kind: FileIconKind;
